@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Windows.Input;
 
 using BookCatalog.Contracts.Services;
@@ -57,7 +57,7 @@ public partial class SettingsViewModel : ObservableRecipient
                 }
             });
 
-        SetFolderCommand = new RelayCommand(SetFolder);
+        SetFolderCommand = new RelayCommand(SetFolderAsync);
 
         _databaseFolder = _folderSelectorService.Folder;
     }
@@ -80,7 +80,7 @@ public partial class SettingsViewModel : ObservableRecipient
         return $"{"AppDisplayName".GetLocalized()} - {version.Major}.{version.Minor}.{version.Build}.{version.Revision}";
     }
 
-    private async void SetFolder()
+    private async void SetFolderAsync()
     {
         try
         {
@@ -105,7 +105,7 @@ public partial class SettingsViewModel : ObservableRecipient
         }
         catch (Exception ex)
         {
-            App.ReportException(ex);
+            App.ReportExceptionAsync(ex);
         }
     }
 }

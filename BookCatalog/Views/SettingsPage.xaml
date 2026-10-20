@@ -1,4 +1,4 @@
-﻿<Page
+<Page
     x:Class="BookCatalog.Views.SettingsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -80,7 +80,7 @@
                         </controls:SettingsCard>
                         <controls:SettingsCard
                             x:Name="bugRequestCard"
-                            Click="BugRequestCard_Click"
+                            Click="BugRequestCard_ClickAsync"
                             Header="File a bug or request a new feature"
                             IsClickEnabled="True">
                             <controls:SettingsCard.ActionIcon>

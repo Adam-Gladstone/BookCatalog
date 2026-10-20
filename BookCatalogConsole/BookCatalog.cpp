@@ -208,6 +208,9 @@ int main(int argc, char* argv[])
         if (path.empty()) {
             std::cout << "The <PathToBooks> argument is empty." << '\n';
         }
+        else if(!std::filesystem::exists(path)) {
+            std::cout << "The <PathToBooks> argument (" << path << ") does not exist." << '\n';
+        }
         else {
 
             BuildCatalog(path);

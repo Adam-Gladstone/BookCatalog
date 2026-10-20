@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using BookCatalog.ViewModels;
 using Microsoft.UI.Xaml;
@@ -45,7 +45,7 @@ public sealed partial class BookCatalogPage : Page
     {
         base.OnNavigatedTo(e);
 
-        UpdateGroupSource(ViewModel.Filter);
+        UpdateGroupSourceAsync(ViewModel.Filter);
 
         ListView.SelectedIndex = 0;
     }
@@ -56,32 +56,32 @@ public sealed partial class BookCatalogPage : Page
     {
         mGroup = Group.Title;
 
-        UpdateGroupSource(ViewModel.Filter);
+        UpdateGroupSourceAsync(ViewModel.Filter);
     }
 
     private void ButtonCategory_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
     {
         mGroup = Group.Category;
 
-        UpdateGroupSource(ViewModel.Filter);
+        UpdateGroupSourceAsync(ViewModel.Filter);
     }
 
     private void SearchBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
     {
-        UpdateGroupSource(args.QueryText);
+        UpdateGroupSourceAsync(args.QueryText);
     }
 
     private void SearchBox_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
     {
         if (args.Reason == AutoSuggestionBoxTextChangeReason.UserInput)
         {
-            UpdateGroupSource(sender.Text);
+            UpdateGroupSourceAsync(sender.Text);
         }
     }
 
     private void ButtonAdd_Click(object? sender, RoutedEventArgs? e)
     {
-        AddBookItems();
+        AddBookItemsAsync();
     }
 
     private void ButtonDelete_Click(object? sender, RoutedEventArgs? e)
@@ -109,7 +109,7 @@ public sealed partial class BookCatalogPage : Page
 
     #region Implementation
 
-    private async void UpdateGroupSource(string? filter)
+    private async void UpdateGroupSourceAsync(string? filter)
     {
         switch (mGroup)
         {
@@ -183,7 +183,7 @@ public sealed partial class BookCatalogPage : Page
         ViewModel.ItemCount = $"Items: {count}";
     }
 
-    private async void AddBookItems()
+    private async void AddBookItemsAsync()
     {
         try
         {
@@ -206,12 +206,12 @@ public sealed partial class BookCatalogPage : Page
                 SearchBox.Text = string.Empty;
                 ViewModel.Filter = "";
 
-                UpdateGroupSource(ViewModel.Filter);
+                UpdateGroupSourceAsync(ViewModel.Filter);
             }
         }
         catch (Exception e)
         {
-            App.ReportException(e);
+            App.ReportExceptionAsync(e);
         }
     }
 
@@ -224,11 +224,11 @@ public sealed partial class BookCatalogPage : Page
             SearchBox.Text = string.Empty;
             ViewModel.Filter = "";
 
-            UpdateGroupSource(ViewModel.Filter);
+            UpdateGroupSourceAsync(ViewModel.Filter);
         }
         catch (Exception e)
         {
-            App.ReportException(e);
+            App.ReportExceptionAsync(e);
         }
     }
 

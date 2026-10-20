@@ -51,7 +51,7 @@ I have around 500+ e-books (mostly `pdf`'s but also some `epub`'s). I wanted to 
 
 __BookCatalog__ is a Windows desktop application that allows you to list and organise your (electronic) book collection. It is simple to add titles to the collection. Just point to a directory and add files. The application provides simple facilities to search, sort, filter and group books. Once you have found the book(s) you were looking for, you can double-click to open the file in the associated application.
 
-__BookCatalog__ is written in C# (.NET8.0) and uses WinUI and XAML for the user interface.
+__BookCatalog__ is written in C# (.NET9.0) and uses WinUI and XAML for the user interface.
 
 __BookCatalog__ demonstrates:
 - C#/WinUI and XAML for the UI
@@ -71,8 +71,8 @@ __BookCatalog__ demonstrates:
 
 ### Built With
 
-* Visual Studio 2022
-* C# (.NET8.0)
+* Visual Studio 2026
+* C# (.NET9.0)
 
 The following packages are used:
 * CommunityToolkit.Mvvm

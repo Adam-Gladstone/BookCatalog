@@ -1,5 +1,8 @@
 # Issues
 
+## 20/10/2026
+- Add support for resetting the database or clearing it out
+
 # Wishlist
 - Support packaging the app
 

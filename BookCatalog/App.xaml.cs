@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Threading.Tasks;
 using BookCatalog.Activation;
 using BookCatalog.Contracts.Services;
@@ -137,7 +137,7 @@ public partial class App : Application
     }
 
     // Generic exception reporting
-    public static async void ReportException(Exception e)
+    public static async void ReportExceptionAsync(Exception e)
     {
         var themeSelectorService = App.GetService<IThemeSelectorService>();
 

@@ -1,4 +1,4 @@
-﻿using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 
@@ -87,7 +87,7 @@ public sealed partial class SettingsPage : Page
         }
     }
 
-    private async void BugRequestCard_Click(object sender, RoutedEventArgs e)
+    private async void BugRequestCard_ClickAsync(object sender, RoutedEventArgs e)
     {
         await Launcher.LaunchUriAsync(new Uri("https://github.com/Adam-Gladstone/BookCatalog/issues"));
     }

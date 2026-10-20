@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using BookCatalog.Core.Contracts.Services;
 using BookCatalog.Core.Models;
 using BookCatalog.Core.Services;
@@ -67,7 +67,7 @@ public partial class BookCatalogViewModel : ObservableRecipient
         }
         catch (Exception ex)
         {
-            App.ReportException(ex);
+            App.ReportExceptionAsync(ex);
         }
     }
 
@@ -93,7 +93,7 @@ public partial class BookCatalogViewModel : ObservableRecipient
         }
         catch (Exception ex)
         {
-            App.ReportException(ex);
+            App.ReportExceptionAsync(ex);
         }
     }
 
@@ -116,7 +116,7 @@ public partial class BookCatalogViewModel : ObservableRecipient
         }
         catch(Exception ex)
         {
-            App.ReportException(ex);
+            App.ReportExceptionAsync(ex);
         }
     }
 
