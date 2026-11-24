@@ -21,13 +21,14 @@ public partial class SettingsViewModel : ObservableRecipient
     private readonly IFolderSelectorService _folderSelectorService;
 
     [ObservableProperty]
-    private ElementTheme _elementTheme;
+    public partial ElementTheme ElementTheme { get; set; }
 
     [ObservableProperty]
-    private string _versionDescription;
+    public partial string VersionDescription { get; set; }
+
 
     [ObservableProperty]
-    private string _databaseFolder;
+    public partial string DatabaseFolder { get; set; }
 
     public RelayCommand SetFolderCommand
     {
@@ -44,8 +45,8 @@ public partial class SettingsViewModel : ObservableRecipient
         _themeSelectorService = themeSelectorService;
         _folderSelectorService = folderSelectorService;
 
-        _elementTheme = _themeSelectorService.Theme;
-        _versionDescription = GetVersionDescription();
+        ElementTheme = _themeSelectorService.Theme;
+        VersionDescription = GetVersionDescription();
 
         SwitchThemeCommand = new RelayCommand<ElementTheme>(
             async (param) =>
@@ -59,7 +60,7 @@ public partial class SettingsViewModel : ObservableRecipient
 
         SetFolderCommand = new RelayCommand(SetFolderAsync);
 
-        _databaseFolder = _folderSelectorService.Folder;
+        DatabaseFolder = _folderSelectorService.Folder;
     }
 
     private static string GetVersionDescription()

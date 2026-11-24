@@ -1,4 +1,4 @@
-﻿using BookCatalog.Contracts.Services;
+using BookCatalog.Contracts.Services;
 using BookCatalog.Views;
 
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -10,10 +10,10 @@ namespace BookCatalog.ViewModels;
 public partial class ShellViewModel : ObservableRecipient
 {
     [ObservableProperty]
-    private bool isBackEnabled;
+    public partial bool IsBackEnabled { get; set; }
 
     [ObservableProperty]
-    private object? selected;
+    public partial object? Selected { get; set; }
 
     public INavigationService NavigationService
     {

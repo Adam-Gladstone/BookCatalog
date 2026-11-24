@@ -12,13 +12,13 @@ public partial class BookCatalogViewModel : ObservableRecipient
     private readonly IDataService _dataService;
 
     [ObservableProperty]
-    private string filter = "";
+    public partial string Filter { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private string? itemCount;
+    public partial string? ItemCount { get; set; }
 
     [ObservableProperty]
-    private BookItem? selected;
+    public partial BookItem? Selected { get; set; }
 
     public BookCatalogViewModel(IDataService dataService)
     {
