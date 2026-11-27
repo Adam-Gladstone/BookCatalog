@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "BookCatalog.TUI": {
+      "commandName": "Project",
+      "commandLineArgs": "--path D:\\TEMP\\Books"
+    }
+  }
+}
