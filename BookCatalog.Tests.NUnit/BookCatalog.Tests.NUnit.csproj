@@ -8,12 +8,16 @@
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <LangVersion>14.0</LangVersion>
+    <UnitTestPlatformVersion Condition="'$(UnitTestPlatformVersion)' == ''">$(VisualStudioVersion)</UnitTestPlatformVersion>
+    <EnableNUnitRunner>true</EnableNUnitRunner>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NUnit" Version="5.0.0" />
-    <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
-    <PackageReference Include="NUnit.Analyzers" Version="4.15.0">
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />      
+    <PackageReference Include="NUnit" Version="5.1.0" />
+    <PackageReference Include="NUnit.ConsoleRunner" Version="3.24.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+    <PackageReference Include="NUnit.Analyzers" Version="4.16.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
@@ -21,7 +25,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BookCatalog.Core\BookCatalog.Core.csproj" />
-    <ProjectReference Include="..\BookCatalog\BookCatalog.csproj" />
   </ItemGroup>
+
+  <Target Name="ShowEnableNUnitRunner" BeforeTargets="Build">
+      <Message Text="EnableNUnitRunner is set to: $(EnableNUnitRunner)" Importance="High" />
+  </Target>
 
 </Project>
